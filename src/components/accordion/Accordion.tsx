@@ -26,10 +26,10 @@ export function Accordion({
   return (
     <section
       className={clsx(
-        'rounded-[12px] overflow-hidden',
+        'rounded-[12px]  overflow-hidden',
         isOpen
-          ? 'bg-[#F7F9FF] '
-          : 'bg-white border border-[#E5E7EB]'
+          ? 'bg-[var(--bg-accordion)]'
+          : 'border border-[var(--border-light)] bg-white'
       )}
     >
       <AccordionHeader

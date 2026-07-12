@@ -9,8 +9,7 @@ import { ProductGrid } from '../products';
 
 export function BuilderSection() {
   return (
-    <section className="space-y-6">
-      {/* Example Accordions */}
+    <section className="space-y-3 sm:space-y-4">
       <Accordion
         step={1}
         totalSteps={4}
@@ -19,11 +18,11 @@ export function BuilderSection() {
         isOpen={true}
         icon={<CameraIcon />}
       >
-        <div className="space-y-8">
+        <div className="space-y-4 sm:space-y-6">
           <ProductGrid />
-          <div className="flex justify-center">
-            <button className="rounded-lg border-2 border-[#5B4CF5] bg-white text-[#5B4CF5] px-8 py-3 font-semibold hover:bg-[#5B4CF5] hover:text-white transition-colors">
-              Next Step
+          <div className="flex justify-center pt-2">
+            <button className="w-full max-w-[360px] rounded-[8px] border-2 border-[var(--primary)] bg-white px-6 py-3 text-[14px] font-semibold text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white sm:px-8 sm:py-3.5 sm:text-[15px]">
+              Next: Choose your sensors
             </button>
           </div>
         </div>
@@ -37,11 +36,11 @@ export function BuilderSection() {
         isOpen={false}
         icon={<ShieldIcon />}
       >
-        <div className="space-y-8">
+        <div className="space-y-4 sm:space-y-6">
           <ProductGrid />
-          <div className="flex justify-center">
-            <button className="rounded-lg border-2 border-[#5B4CF5] bg-white text-[#5B4CF5] px-8 py-3 font-semibold hover:bg-[#5B4CF5] hover:text-white transition-colors">
-              Next Step
+          <div className="flex justify-center pt-2">
+            <button className="w-full max-w-[360px] rounded-[8px] border-2 border-[var(--primary)] bg-white px-6 py-3 text-[14px] font-semibold text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white sm:px-8 sm:py-3.5 sm:text-[15px]">
+              Next: Choose your sensors
             </button>
           </div>
         </div>
@@ -55,11 +54,11 @@ export function BuilderSection() {
         isOpen={false}
         icon={<SensorIcon />}
       >
-        <div className="space-y-8">
+        <div className="space-y-4 sm:space-y-6">
           <ProductGrid />
-          <div className="flex justify-center">
-            <button className="rounded-lg border-2 border-[#5B4CF5] bg-white text-[#5B4CF5] px-8 py-3 font-semibold hover:bg-[#5B4CF5] hover:text-white transition-colors">
-              Next Step
+          <div className="flex justify-center pt-2">
+            <button className="w-full max-w-[360px] rounded-[8px] border-2 border-[var(--primary)] bg-white px-6 py-3 text-[14px] font-semibold text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white sm:px-8 sm:py-3.5 sm:text-[15px]">
+              Next: Add extra protection
             </button>
           </div>
         </div>
@@ -73,11 +72,11 @@ export function BuilderSection() {
         isOpen={false}
         icon={<ExtraIcon />}
       >
-        <div className="space-y-8">
+        <div className="space-y-4 sm:space-y-6">
           <ProductGrid />
-          <div className="flex justify-center">
-            <button className="rounded-lg border-2 border-[#5B4CF5] bg-white text-[#5B4CF5] px-8 py-3 font-semibold hover:bg-[#5B4CF5] hover:text-white transition-colors">
-              Next Step
+          <div className="flex justify-center pt-2">
+            <button className="w-full max-w-[360px] rounded-[8px] border-2 border-[var(--primary)] bg-white px-6 py-3 text-[14px] font-semibold text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white sm:px-8 sm:py-3.5 sm:text-[15px]">
+              Review your system
             </button>
           </div>
         </div>

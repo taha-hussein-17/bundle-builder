@@ -1,8 +1,17 @@
-export function PriceBlock() {
+export interface PriceBlockProps {
+  originalPrice: number;
+  salePrice: number;
+}
+
+export function PriceBlock({ originalPrice, salePrice }: PriceBlockProps) {
   return (
-    <div className="flex items-baseline gap-2">
-      <span className="text-sm text-gray-500 line-through">$35.98</span>
-      <span className="text-xl font-bold text-[#4E2FD2]">$27.98</span>
+    <div className="flex items-baseline  flex-col">
+      <span className="text-[16px] text-[#D8392B] line-through font-medium">
+        ${originalPrice.toFixed(2)}
+      </span>
+      <span className="text-[26px] font-bold text-[rgba(78,47,210,1)]">
+        ${salePrice.toFixed(2)}
+      </span>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import type { ReactNode } from 'react';
-import { LuChevronDown } from 'react-icons/lu';
+import { LuChevronUp } from 'react-icons/lu';
 
 export interface AccordionHeaderProps {
   step: number;
@@ -20,34 +20,41 @@ export function AccordionHeader({
   icon,
 }: AccordionHeaderProps) {
   return (
-    <div className="flex items-center justify-between px-6 py-6">
-      <div className="flex items-center gap-4">
-        {icon && (
-          <div className="flex items-center justify-center text-[#6B7280]">
-            <span className="text-[24px]">{icon}</span>
-          </div>
-        )}
+    <div className="flex flex-col">
+      {/* Step indicator at very top */}
+      <div className="px-4 sm:px-6 pt-3 sm:pt-4 pb-2 border-b border-[var(--border-light)]">
+        <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+          STEP {step} OF {totalSteps}
+        </span>
+      </div>
+      
+      {/* Main header content */}
+      <div className="flex items-center justify-between px-4 sm:px-6 pb-3 sm:pb-4 pt-2 sm:pt-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          {icon && (
+            <div className="flex items-center justify-center text-[var(--text-secondary)]">
+              <span className="text-[20px] sm:text-[24px]">{icon}</span>
+            </div>
+          )}
 
-        <div className="space-y-[6px]">
-          <span className="text-[11px] font-medium text-[#6B7280] uppercase tracking-widest">
-            STEP {step} OF {totalSteps}
-          </span>
-          <h3 className="text-[34px] md:text-[26px] sm:text-[22px] font-semibold text-[#111827]">
+          <h3 className="text-[18px] sm:text-[20px] font-semibold text-[var(--text-primary)]">
             {title}
           </h3>
         </div>
-      </div>
 
-      <div className="flex items-center gap-3">
-        <span className="text-sm font-semibold text-[#5B4CF5]">
-          {selectedCount} selected
-        </span>
-        <LuChevronDown
-          className={clsx(
-            'w-5 h-5 text-gray-500 transition-transform duration-300',
-            isOpen && 'rotate-180'
+        <div className="flex items-center gap-2">
+          {selectedCount > 0 && (
+            <span className="text-[12px] sm:text-[13px] font-semibold text-[var(--primary-light)]">
+              {selectedCount} selected
+            </span>
           )}
-        />
+          <LuChevronUp
+            className={clsx(
+              'h-4 w-4 text-[var(--primary-light)] transition-transform duration-300 sm:h-5 sm:w-5',
+              !isOpen && 'rotate-180'
+            )}
+          />
+        </div>
       </div>
     </div>
   );

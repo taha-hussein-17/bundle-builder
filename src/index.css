@@ -1,4 +1,31 @@
 @import "tailwindcss";
-:root{
-  --primary: rgba(78, 47, 210, 1);
+
+@font-face {
+  font-family: "Wyze UI";
+  font-style: normal;
+  font-weight: 400 700;
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
+}
+
+:root {
+  --primary: #4e2fd2;
+  --primary-hover: #3d24a8;
+  --primary-light: #5b4cf5;
+  --accent-yellow: #f5b800;
+  --accent-red: #e02d3c;
+  --accent-green: #10b981;
+  --bg-light-blue: #edf4ff;
+  --bg-accordion: #f7f9ff;
+  --border-light: #e5e7eb;
+  --border-review: #dce7f7;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+}
+
+body {
+  font-family: "Wyze UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
 }

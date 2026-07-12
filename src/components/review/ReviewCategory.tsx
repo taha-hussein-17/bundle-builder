@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 interface Props {
   title: string;
@@ -7,13 +7,11 @@ interface Props {
 
 export function ReviewCategory({ title, children }: Props) {
   return (
-    <section className="border-b border-[#DCE7F7] py-6">
-      <h5 className="text-[13px] uppercase tracking-widest text-[#9CA3AF] mb-4 font-medium">
+    <section className="border-b border-[var(--border-review)] py-3 sm:py-4">
+      <h5 className="mb-2 text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)] sm:mb-3 sm:text-[11px]">
         {title}
       </h5>
-      <div className="space-y-2">
-        {children}
-      </div>
+      <div>{children}</div>
     </section>
   );
 }

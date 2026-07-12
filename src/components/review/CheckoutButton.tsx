@@ -1,6 +1,6 @@
 export function CheckoutButton() {
   return (
-    <button className="mt-5 h-16 w-full rounded-lg bg-[#5B4CF5] text-white font-bold text-[24px] hover:bg-[#4b3cd9] transition-colors">
+    <button className="mt-3 h-[48px] w-full rounded-[8px] bg-[var(--primary-light)] text-[16px] font-bold text-white transition-colors hover:bg-[var(--primary-hover)] sm:mt-4 sm:h-[52px] sm:text-[18px]">
       Checkout
     </button>
   );

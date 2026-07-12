@@ -5,5 +5,5 @@ export interface AccordionContentProps {
 }
 
 export function AccordionContent({ children }: AccordionContentProps) {
-  return <div className="px-6 pb-6">{children}</div>;
+  return <div className="px-4 pb-4 sm:px-5 sm:pb-5">{children}</div>;
 }

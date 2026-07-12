@@ -3,45 +3,61 @@ interface Props {
   title: string;
   quantity: number;
   price: number;
-  oldPrice?: number;
+  oldPrice?: number | null;
+  isMonthly?: boolean;
 }
 
-export function ReviewItem({ id, title, quantity, price, oldPrice }: Props) {
+export function ReviewItem({
+  id,
+  title,
+  quantity,
+  price,
+  oldPrice,
+  isMonthly = false,
+}: Props) {
+  const formatPrice = (value: number) => {
+    if (value === 0) return 'FREE';
+    if (isMonthly) return `$${value.toFixed(2)}/mo`;
+    return `$${value.toFixed(2)}`;
+  };
+
   return (
-    <div id={id} className="flex items-center gap-4 py-3">
-      <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center flex-shrink-0">
-        <span className="text-gray-400 text-xs">Img</span>
+    <div id={id} className="flex items-center gap-2 py-2 sm:gap-3 sm:py-2.5">
+      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[8px] bg-white sm:h-11 sm:w-11">
+        <span className="text-[8px] font-medium text-[var(--text-muted)] sm:text-[9px]">
+          Img
+        </span>
       </div>
 
-      <div className="flex-1">
-        <h5 className="text-[18px] font-semibold text-[#111]">
+      <div className="min-w-0 flex-1">
+        <h5 className="truncate text-[13px] font-semibold leading-tight text-[var(--text-primary)] sm:text-[15px]">
           {title}
         </h5>
       </div>
 
-      <div className="flex items-center gap-2 flex-shrink-0">
-        <button className="w-8 h-8 rounded-md border border-[#D1D5DB] bg-white text-[#111] hover:border-[#5B4CF5] transition-colors flex items-center justify-center">
+      <div className="flex flex-shrink-0 items-center gap-1 sm:gap-1.5">
+        <button className="flex h-6 w-6 items-center justify-center rounded-[6px] border border-[#D1D5DB] bg-white text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--primary)] sm:h-7 sm:w-7 sm:text-[14px]">
           −
         </button>
 
-        <span className="text-[16px] text-[#111] w-6 text-center font-medium">
+        <span className="w-4 text-center text-[12px] font-medium text-[var(--text-primary)] sm:w-5 sm:text-[14px]">
           {quantity}
         </span>
 
-        <button className="w-8 h-8 rounded-md border border-[#D1D5DB] bg-white text-[#111] hover:border-[#5B4CF5] transition-colors flex items-center justify-center">
+        <button className="flex h-6 w-6 items-center justify-center rounded-[6px] border border-[#D1D5DB] bg-white text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--primary)] sm:h-7 sm:w-7 sm:text-[14px]">
           +
         </button>
       </div>
 
-      <div className="text-right flex-shrink-0">
-        {oldPrice && (
-          <p className="text-[14px] line-through text-[#9CA3AF]">
-            ${oldPrice}
+      <div className="w-[60px] flex-shrink-0 text-right sm:w-[72px]">
+        {oldPrice != null && oldPrice > 0 && (
+          <p className="text-[11px] text-[var(--text-muted)] line-through sm:text-[12px]">
+            ${oldPrice.toFixed(2)}
           </p>
         )}
 
-        <p className="text-[20px] font-bold text-[#5B4CF5]">
-          {price === 0 ? "FREE" : `$${price}`}
+        <p className="text-[14px] font-bold leading-tight text-[var(--primary-light)] sm:text-[16px]">
+          {formatPrice(price)}
         </p>
       </div>
     </div>
