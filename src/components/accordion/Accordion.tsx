@@ -13,6 +13,7 @@ export interface AccordionProps {
   children: ReactNode;
   icon?: ReactNode;
   onStepClick?: (step: number) => void;
+  
 }
 
 export function Accordion({

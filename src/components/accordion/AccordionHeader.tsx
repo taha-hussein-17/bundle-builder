@@ -24,6 +24,7 @@ export function AccordionHeader({
   return (
     <div 
       className="flex flex-col cursor-pointer"
+      // to toggle accordion content open and close when clicked
       onClick={() => onStepClick?.(step)}
     >
       {/* Step indicator at very top */}
@@ -55,7 +56,7 @@ export function AccordionHeader({
           )}
           <BiSolidUpArrow 
             className={clsx(
-              'h-[5px] w-[7x] text-[var(--primary-light)] transition-transform duration-300 sm:h-5 sm:w-5',
+              'h-[5px] w-[7x] text-[var(--primary-light)] transition-transform duration-200 ease-in-out transition-transform duration-300 sm:h-5 sm:w-5',
               !isOpen && 'rotate-180'
             )}
           />

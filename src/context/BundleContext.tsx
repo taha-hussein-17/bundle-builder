@@ -197,9 +197,9 @@ export function BundleProvider({ children }: { children: ReactNode }) {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const setStep = (step: number) => {
-    setCurrentStep(Math.min(Math.max(step, 1), 4));
-  };
+const setStep = (step: number) => {
+  setCurrentStep((prev) => (prev === step ? 0 : step));
+};
 
   const saveBundle = () => {
     const bundleState = {
