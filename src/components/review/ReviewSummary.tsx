@@ -25,7 +25,7 @@ export function ReviewSummary() {
 
       <CheckoutButton />
 
-      <button className="mt-4 w-full text-center text-sm text-gray-500 underline">
+      <button className="mt-4 w-full text-center text-sm text-[#484848] underline">
         Save my system for later
       </button>
     </div>

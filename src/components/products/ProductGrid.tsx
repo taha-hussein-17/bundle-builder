@@ -1,73 +1,57 @@
 import type { ReactNode } from 'react';
-import { useState } from 'react';
 
-import { cameraProducts, type Product } from '@/data/products';
+import { useBundle } from '@/context/BundleContext';
+import { type Product } from '@/data/products';
 
 import { ProductCard } from '../product';
 
 export interface ProductGridProps {
   children?: ReactNode;
+  products: Product[];
 }
 
-export function ProductGrid({ children }: ProductGridProps) {
-  // Initialize first 2 as selected
-  const [selectedIds, setSelectedIds] = useState<string[]>([
-    cameraProducts[0].id,
-    cameraProducts[1].id,
-  ]);
-  
-  const [quantities, setQuantities] = useState<Record<string, number>>(() => {
-    const initial: Record<string, number> = {};
-    cameraProducts.forEach((product) => {
-      initial[product.id] = 0;
-    });
-    initial[cameraProducts[0].id] = 1;
-    return initial;
-  });
-  
-  const [selectedColors, setSelectedColors] = useState<Record<string, string>>(() => {
-    const initial: Record<string, string> = {};
-    cameraProducts.forEach((product) => {
-      initial[product.id] = product.defaultColorId;
-    });
-    return initial;
-  });
-
-  const toggleSelection = (id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  const incrementQuantity = (id: string) => {
-    setQuantities((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
-  };
-
-  const decrementQuantity = (id: string) => {
-    setQuantities((prev) => ({
-      ...prev,
-      [id]: Math.max(0, (prev[id] || 0) - 1),
-    }));
-  };
-
-  const selectColor = (productId: string, colorId: string) => {
-    setSelectedColors((prev) => ({ ...prev, [productId]: colorId }));
-  };
+export function ProductGrid({ children, products }: ProductGridProps) {
+  const {
+    selectedVariants,
+    quantities,
+    increaseQuantity,
+    decreaseQuantity,
+    selectVariant,
+  } = useBundle();
 
   const getProductImage = (product: Product) => {
-    const selectedColorId = selectedColors[product.id];
+    const selectedColorId = selectedVariants[product.id];
     const selectedColor = product.colors.find(
       (color) => color.id === selectedColorId
     );
     return selectedColor?.image || product.mainImage;
   };
 
+  const isSelected = (product: Product) => {
+    const variantQuantities = quantities[product.id] || {};
+    if (product.colors.length > 0) {
+      return Object.values(variantQuantities).some((qty) => qty > 0);
+    } else {
+      return variantQuantities.default > 0;
+    }
+  };
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-2 gap-6">
+    <div className="flex flex-wrap justify-center gap-6">
       {children ? (
         children
       ) : (
-        cameraProducts.map((product) => (
+        products.map((product) => (
+          <div
+    key={product.id}
+    className="
+      w-full
+      sm:w-[calc(50%-12px)]
+      md:w-[calc(33.333%-16px)]
+      lg:w-[calc(20%-20px)]
+      xl:w-[calc(50%-12px)]
+    "
+  >
           <ProductCard
             key={product.id}
             product={{
@@ -89,15 +73,15 @@ export function ProductGrid({ children }: ProductGridProps) {
                 salePrice: product.salePrice,
               },
               variants: product.colors,
-              quantity: quantities[product.id],
-              onQuantityIncrement: () => incrementQuantity(product.id),
-              onQuantityDecrement: () => decrementQuantity(product.id),
-              selectedVariantId: selectedColors[product.id],
-              onVariantSelect: (colorId) => selectColor(product.id, colorId),
+              quantity: quantities[product.id]?.[selectedVariants[product.id]] || 0,
+              onQuantityIncrement: () => increaseQuantity(product.id),
+              onQuantityDecrement: () => decreaseQuantity(product.id),
+              selectedVariantId: selectedVariants[product.id],
+              onVariantSelect: (colorId) => selectVariant(product.id, colorId),
             }}
-            selected={selectedIds.includes(product.id)}
-            onSelect={() => toggleSelection(product.id)}
+            selected={isSelected(product)}
           />
+          </div>
         ))
       )}
     </div>

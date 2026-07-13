@@ -1,75 +1,217 @@
-# React + TypeScript + Vite
+# Bundle Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-ready React implementation of a multi-step security bundle builder based on the provided Figma design.
 
-Currently, two official plugins are available:
+The application allows users to build a personalized security system, customize product variants, manage quantities, review their bundle in real time, and save their configuration for future visits.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Preview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Desktop-first implementation with responsive behavior matching the provided design.
 
-## Expanding the ESLint configuration
+Features include:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Multi-step accordion builder
+- Live review panel
+- Variant-specific quantities
+- Dynamic pricing
+- Local persistence
+- Responsive layout
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Context API
+- React Icons
+- clsx
 
+---
+
+## Features
+
+### Multi-Step Bundle Builder
+
+- 4-step accordion workflow
+- Step navigation
+- Dynamic selected counters
+
+### Product Configuration
+
+- Variant selector
+- Variant-specific quantities
+- Dynamic product images
+- Quantity stepper
+- Discount badges
+- Compare-at pricing
+
+### Live Review Panel
+
+- Automatically updates when products change
+- Groups items by category
+- Dynamic subtotal
+- Dynamic discount
+- Dynamic total
+- Shipping summary
+- Savings calculation
+
+### Variant Logic
+
+Each product variant maintains its own quantity.
+
+Example:
+
+- White ×2
+- Black ×1
+
+Switching between variants never removes previous selections.
+
+### Persistence
+
+Bundle configurations can be saved and restored using Local Storage.
+
+---
+
+## Folder Structure
+
+```text
+src
+│
+├── assets
+│
+├── components
+│   ├── accordion
+│   ├── layout
+│   ├── product
+│   ├── review
+│   ├── stepper
+│   └── icons
+│
+├── context
+│
+├── data
+│
+├── hooks
+│
+├── types
+│
+└── utils
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Installation
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Clone the repository
 
+```bash
+git clone https://github.com/taha-hussein-17/bundle-builder.git
 ```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run development server
+
+```bash
+npm run dev
+```
+
+Build production
+
+```bash
+npm run build
+```
+
+Preview production build
+
+```bash
+npm run preview
+```
+
+---
+
+## Design Decisions
+
+- Component-driven architecture
+- Reusable UI components
+- Data-driven rendering
+- Strong TypeScript typing
+- Centralized state management using Context API
+- Separation of presentation and business logic
+
+---
+
+## Responsive Design
+
+Optimized for:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+The layout automatically adapts while preserving usability and visual consistency.
+
+---
+
+## Performance
+
+- Memoized computed values
+- Minimal unnecessary re-renders
+- Data-driven rendering
+- Optimized component composition
+
+---
+
+## Assignment Requirements
+
+✔ Responsive Layout
+
+✔ Multi-step Accordion
+
+✔ Live Review Panel
+
+✔ Dynamic Pricing
+
+✔ Variant-specific Quantity
+
+✔ Local Storage Persistence
+
+✔ Data-driven UI
+
+✔ TypeScript
+
+✔ Production-ready Component Structure
+
+---
+# Screenshots
+
+## Desktop
+
+![Desktop](./screenshots/desktop.png)
+
+## Tablet
+
+![Tablet](./screenshots/tablet.png)
+
+## Mobile
+
+![Mobile](./screenshots/mobile.png)
+
+## Author
+
+Taha Hussein
+
+Frontend Developer
+
+GitHub:
+https://github.com/taha-hussein-17

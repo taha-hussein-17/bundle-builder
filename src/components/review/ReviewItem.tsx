@@ -1,63 +1,66 @@
+import type { ReviewItem as ReviewItemType } from '@/context/BundleContext';
+
 interface Props {
-  id: string;
-  title: string;
-  quantity: number;
-  price: number;
-  oldPrice?: number | null;
-  isMonthly?: boolean;
+  item: ReviewItemType;
+  onDecrement?: (productId: string, variantId: string) => void;
+  onIncrement?: (productId: string, variantId: string) => void;
 }
 
-export function ReviewItem({
-  id,
-  title,
-  quantity,
-  price,
-  oldPrice,
-  isMonthly = false,
-}: Props) {
+export function ReviewItem({ item, onDecrement, onIncrement }: Props) {
   const formatPrice = (value: number) => {
     if (value === 0) return 'FREE';
-    if (isMonthly) return `$${value.toFixed(2)}/mo`;
     return `$${value.toFixed(2)}`;
   };
 
   return (
-    <div id={id} className="flex items-center gap-2 py-2 sm:gap-3 sm:py-2.5">
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[8px] bg-white sm:h-11 sm:w-11">
-        <span className="text-[8px] font-medium text-[var(--text-muted)] sm:text-[9px]">
-          Img
-        </span>
+    <div id={item.id} className="flex items-center gap-2 py-2 sm:gap-3 sm:py-2.5">
+      <div className="flex h-[41px] w-[41px] flex-shrink-0 items-center justify-center rounded-[5px] bg-white sm:h-11 sm:w-11">
+        <img
+          src={item.image}
+          alt={item.title}
+          className="h-full w-full object-contain p-1"
+        />
       </div>
 
       <div className="min-w-0 flex-1">
-        <h5 className="truncate text-[13px] font-semibold leading-tight text-[var(--text-primary)] sm:text-[15px]">
-          {title}
-        </h5>
+        <h2 className="truncate text-[14px] font-bold leading-tight text-[var(--text-primary)] sm:text-[15px]">
+          {item.title}
+        </h2>
+        {item.variantLabel && (
+          <p className="text-[12px] text-[var(--text-muted)] sm:text-[13px]">
+            {item.variantLabel}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-shrink-0 items-center gap-1 sm:gap-1.5">
-        <button className="flex h-6 w-6 items-center justify-center rounded-[6px] border border-[#D1D5DB] bg-white text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--primary)] sm:h-7 sm:w-7 sm:text-[14px]">
+        <button
+          onClick={() => onDecrement?.(item.productId, item.variantId)}
+          className="flex h-[20px] w-[20px] font-bold items-center justify-center rounded-[4px] bg-white text-[12px] text-[#575757] transition-colors hover:border-[var(--primary)] sm:h-7 sm:w-7 sm:text-[14px]"
+        >
           −
         </button>
 
-        <span className="w-4 text-center text-[12px] font-medium text-[var(--text-primary)] sm:w-5 sm:text-[14px]">
-          {quantity}
+        <span className="w-4 text-center text-[14px] font-medium sm:w-5 sm:text-[14px]">
+          {item.quantity}
         </span>
 
-        <button className="flex h-6 w-6 items-center justify-center rounded-[6px] border border-[#D1D5DB] bg-white text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--primary)] sm:h-7 sm:w-7 sm:text-[14px]">
+        <button
+          onClick={() => onIncrement?.(item.productId, item.variantId)}
+          className="flex h-[20px] w-[20px] font-bold items-center justify-center rounded-[4px] bg-white text-[12px] text-[#575757] transition-colors hover:border-[var(--primary)] sm:h-7 sm:w-7 sm:text-[14px]"
+        >
           +
         </button>
       </div>
 
-      <div className="w-[60px] flex-shrink-0 text-right sm:w-[72px]">
-        {oldPrice != null && oldPrice > 0 && (
-          <p className="text-[11px] text-[var(--text-muted)] line-through sm:text-[12px]">
-            ${oldPrice.toFixed(2)}
+      <div className="flex-shrink-0 text-right">
+        {item.originalPrice > item.unitPrice && (
+          <p className="text-[14px] text-[#6F7882] line-through sm:text-[12px]">
+            {formatPrice(item.originalPrice)}
           </p>
         )}
-
-        <p className="text-[14px] font-bold leading-tight text-[var(--primary-light)] sm:text-[16px]">
-          {formatPrice(price)}
+        <p className="text-[14px] font-bold leading-tight text-[#4E2FD2] sm:text-[16px]">
+          {formatPrice(item.totalPrice)}
         </p>
       </div>
     </div>

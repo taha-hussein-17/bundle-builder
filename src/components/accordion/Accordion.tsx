@@ -12,6 +12,7 @@ export interface AccordionProps {
   isOpen: boolean;
   children: ReactNode;
   icon?: ReactNode;
+  onStepClick?: (step: number) => void;
 }
 
 export function Accordion({
@@ -22,14 +23,15 @@ export function Accordion({
   isOpen,
   children,
   icon,
+  onStepClick,
 }: AccordionProps) {
   return (
     <section
       className={clsx(
-        'rounded-[12px]  overflow-hidden',
+        '  overflow-hidden',
         isOpen
-          ? 'bg-[var(--bg-accordion)]'
-          : 'border border-[var(--border-light)] bg-white'
+          ? 'bg-[var(--bg-accordion)] rounded-[12px]'
+          : 'border border-[var(--border-light)] border-x-0 bg-white'
       )}
     >
       <AccordionHeader
@@ -39,6 +41,7 @@ export function Accordion({
         selectedCount={selectedCount}
         isOpen={isOpen}
         icon={icon}
+        onStepClick={onStepClick}
       />
       {isOpen && <AccordionContent>{children}</AccordionContent>}
     </section>
