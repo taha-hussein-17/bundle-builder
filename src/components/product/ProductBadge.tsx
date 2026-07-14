@@ -4,7 +4,7 @@ export interface ProductBadgeProps {
 
 export function ProductBadge({ discountPercent = 22 }: ProductBadgeProps) {
   return (
-    <span className=" inline-flex items-center justify-center px-3 py-1 rounded-xl bg-[rgba(78,47,210,1)] text-white text-xs font-bold"
+    <span className="inline-flex padge-text text-[12px] "
 >
       Save {discountPercent}%
     </span>

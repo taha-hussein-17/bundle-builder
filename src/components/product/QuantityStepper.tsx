@@ -17,9 +17,8 @@ export function QuantityStepper({
   disabled={quantity === 0}
   onClick={onDecrement}
   className="
-    w-10 h-10 flex items-center justify-center
-    rounded-[8px] border-2
-    border-[#D1D5DB] bg-[#D1D5DB]
+    QuantityStepper-btn flex items-center justify-center
+     bg-[#F0F4F7]
     text-[#111827] text-[16px] font-semibold
     transition-colors
     hover:border-[rgba(78,47,210,1)]
@@ -32,12 +31,12 @@ export function QuantityStepper({
 >
   −
 </button>
-      <span className="text-[16px] quantity font-[900] text-[#111827] w-8 text-center">
+      <span className=" quantity-text  text-[#111827] text-center">
         {quantity}
       </span>
       <button
         onClick={onIncrement}
-        className="w-10 h-10 flex items-center justify-center rounded-[8px] border-2 border-[#D1D5DB] bg-[#D1D5DB] text-[#111827] text-[16px] font-semibold hover:border-[rgba(78,47,210,1)] transition-colors"
+        className=" QuantityStepper-btn flex items-center justify-center   bg-[#F0F4F7] text-[#111827] text-[16px] font-semibold hover:border-[rgba(78,47,210,1)] transition-colors"
       >
         +
       </button>

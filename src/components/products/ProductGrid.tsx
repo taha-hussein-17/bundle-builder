@@ -37,50 +37,51 @@ export function ProductGrid({ children, products }: ProductGridProps) {
   };
 
   return (
-    <div className="flex flex-wrap justify-center gap-6">
+    <div className="flex flex-wrap items-stretch justify-center gap-[15px]">
       {children ? (
         children
       ) : (
         products.map((product) => (
           <div
-    key={product.id}
-    className="
-      w-full
-      sm:w-[calc(50%-12px)]
-      md:w-[calc(33.333%-16px)]
-      lg:w-[calc(20%-20px)]
-      xl:w-[calc(50%-12px)]
-    "
-  >
-          <ProductCard
             key={product.id}
-            product={{
-              badge:
-                product.savePercent > 0
-                  ? { discountPercent: product.savePercent }
-                  : undefined,
-              image: {
-                src: getProductImage(product),
-                alt: product.title,
-                mainImage: ''
-              },
-              info: {
-                title: product.title,
-                description: product.description,
-              },
-              price: {
-                originalPrice: product.originalPrice,
-                salePrice: product.salePrice,
-              },
-              variants: product.colors,
-              quantity: quantities[product.id]?.[selectedVariants[product.id]] || 0,
-              onQuantityIncrement: () => increaseQuantity(product.id),
-              onQuantityDecrement: () => decreaseQuantity(product.id),
-              selectedVariantId: selectedVariants[product.id],
-              onVariantSelect: (colorId) => selectVariant(product.id, colorId),
-            }}
-            selected={isSelected(product)}
-          />
+            className="
+              flex
+              w-full
+              sm:w-[calc(50%-12px)]
+              md:w-[calc(33.333%-16px)]
+              lg:w-[calc(20%-20px)]
+              xl:w-[calc(50%-12px)]
+            "
+          >
+            <ProductCard
+              key={product.id}
+              product={{
+                badge:
+                  product.savePercent > 0
+                    ? { discountPercent: product.savePercent }
+                    : undefined,
+                image: {
+                  src: getProductImage(product),
+                  alt: product.title,
+                  mainImage: ''
+                },
+                info: {
+                  title: product.title,
+                  description: product.description,
+                },
+                price: {
+                  originalPrice: product.originalPrice,
+                  salePrice: product.salePrice,
+                },
+                variants: product.colors,
+                quantity: quantities[product.id]?.[selectedVariants[product.id]] || 0,
+                onQuantityIncrement: () => increaseQuantity(product.id),
+                onQuantityDecrement: () => decreaseQuantity(product.id),
+                selectedVariantId: selectedVariants[product.id],
+                onVariantSelect: (colorId) => selectVariant(product.id, colorId),
+              }}
+              selected={isSelected(product)}
+            />
           </div>
         ))
       )}

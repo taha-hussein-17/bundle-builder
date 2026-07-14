@@ -5,13 +5,13 @@ export interface PriceBlockProps {
 
 export function PriceBlock({ originalPrice, salePrice }: PriceBlockProps) {
   return (
-    <div className="flex items-baseline  flex-col">
-      <h3 className="text-[16px] text-[#D8392B] line-through font-medium">
+    <div className="flex   flex-col">
+      <p className="text-[16px] price-quantity text-[#D8392B] line-through font-regular">
         ${originalPrice.toFixed(2)}
-      </h3>
-      <h3 className="text-[26px] font-bold text-[rgba(78,47,210,1)]">
+      </p>
+      <p className="text-[16px] price-quantity text-[rgba(78,47,210,1)]">
         ${salePrice.toFixed(2)}
-      </h3>
+      </p>
     </div>
   );
 }

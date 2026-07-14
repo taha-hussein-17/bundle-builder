@@ -19,15 +19,15 @@ export function ReviewFooter() {
         <GuaranteeBadge />
 
         <div className="flex flex-col items-end gap-1 sm:gap-1.5">
-          <span className="flex rounded-[3px] bg-[var(--primary)] items-center justify-center px-[8px] py-[5px] text-[12px] font-semibold text-white sm:px-2.5 sm:py-1">
+          <span className="flex rounded-[3px] bg-[var(--primary)] items-center justify-center px-[4px] py-[2px] text-[12px] font-[var(--font-qilory)] text-white ">
             as low as ${((total / 12).toFixed(2))}/mo
           </span>
 
           <div className="flex items-end gap-1.5 sm:gap-2">
-            <p className="text-[20px] font-medium text-[#6F7882] line-through sm:text-[18px]">
+            <p className="text-[20px] font-medium text-[#6F7882] line-through ">
               {formatPrice(subtotal)}
             </p>
-            <h2 className="text-[24px] font-bold leading-none text-[var(--primary)] sm:text-[26px]">
+            <h2 className="text-[24px] font-bold leading-none text-[var(--primary)]">
               {formatPrice(total)}
             </h2>
           </div>

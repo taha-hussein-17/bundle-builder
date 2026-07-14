@@ -9,7 +9,7 @@ export function BuilderSection() {
   const totalSteps = bundleSteps.length;
 
   return (
-    <section className="space-y-3 sm:space-y-4">
+    <section className="space-y-3 sm:space-y-4 products-grid-container">
       {bundleSteps.map((step) => {
         const IconComponent = step.icon;
         const isFirstStep = step.id === 1;
@@ -25,7 +25,7 @@ export function BuilderSection() {
             icon={<IconComponent />}
             onStepClick={setStep}
           >
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-4 sm:space-y-6 ">
               <ProductGrid products={step.products} />
               <div className="flex justify-center pt-2">
                 <button

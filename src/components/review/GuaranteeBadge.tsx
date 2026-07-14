@@ -5,7 +5,7 @@ export function GuaranteeBadge() {
     <img
       src={reviewImage}
       alt="100% Wyze satisfaction guarantee"
-      className="h-[80px] w-[80px] object-contain sm:h-[110px] sm:w-[110px] flex-shrink-0"
+      className="h-[78px] w-[78px] object-contain sm:h-[110px] sm:w-[110px] flex-shrink-0"
     />
   );
 }

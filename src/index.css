@@ -7,7 +7,12 @@
   src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
 }
 
+*{
+  box-sizing: border-box;
+}
+
 :root {
+  --font-qilory: "Gilroy-Medium";
   --primary: #4e2fd2;
   --primary-hover: #3d24a8;
   --primary-light: #5b4cf5;
@@ -24,16 +29,22 @@
 }
 
 body {
-  font-family: "Wyze UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+  font-family: "Gilroy-Medium", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+}
+*{
+  font-family: "Gilroy-Medium", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif !important; 
 }
 
 h3{
   font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
+  font-weight: 500;
+  padding: 0;
 }
 p, a{
   font-size: 12px;
@@ -50,12 +61,115 @@ p, a{
 button{
   cursor: pointer;
 }
+.container{
+  width: 100%;
+  max-width: 1280px;
+  margin: 0px auto;
+}
+
+.product-card-container{
+  width: 362px;
+  padding: 5.5px !important;
+  border-radius: 10px;
+  gap: 19px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly !important;
+  box-sizing: border-box;
+}
+
+.products-grid-container{
+  width: 768px;
+}
+.checkout-button{
+  width: 350px;
+  height: 48px;
+}
+
+.product-description{
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 130%;
+  letter-spacing: 0.6px;
+  color:#1F1F1FBF;
+}
+
+.app-layout{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.product-image{
+  width:101px ;
+  height: 137px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.product-image .main-image img {
+  width:2px !important;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-badge{
+  font-size:12px;
+  top: 5px;
+  left: 5px;
+  height: 19px;
+  width: 65px;
+  padding: 2px 6px;
+}
+.padge-text{
+  font-size: 12px;
+  letter-spacing: normal;
+}
+
+.product-variant{
+  width: 65px;
+  height: 26px;
+  padding: 1px 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-variant-image{
+  width: 28px;
+  height: 26px;
+}
+.product-variant-text{
+  font-size: 10px;
+}
+
+.QuantityStepper-btn{
+  width: 20px;
+  height: 20px;
+}
+.quantity-text{
+  font-size: 16px;
+}
+.price-quantity{
+  font-size: 16px;
+  font-weight: 400;
+}
+
 /* 1280px and under - container width 100% */
 @media (max-width: 1280px) {
-  .container {
-    max-width: 100% !important;
+  /* .container {
+    min-width: 100vw !important;
     width: 100% !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
+  } */
+
+  .product-card-container{
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+  .products-grid-container{
+    width: 100%;
   }
 }

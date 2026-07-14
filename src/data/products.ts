@@ -36,7 +36,7 @@ export const cameraProducts: Product[] = [
   {
     id: 'cam-v4',
     title: 'Wyze Cam v4',
-    description: 'Our smartest, highest-quality indoor/outdoor cam yet.',
+    description: 'The clearest Wyze Cam ever made. Learn More',
     savePercent: 22,
     originalPrice: 35.98,
     salePrice: 27.98,
@@ -51,7 +51,7 @@ export const cameraProducts: Product[] = [
   {
     id: 'cam-pan-v3',
     title: 'Wyze Cam Pan v3',
-    description: 'Track motion and patrol your room with 360° pan and 180° tilt.',
+    description: '360° pan and 180° tilt security camera.',
     savePercent: 12,
     originalPrice: 39.98,
     salePrice: 34.98,
@@ -65,7 +65,7 @@ export const cameraProducts: Product[] = [
   {
     id: 'cam-floodlight-v2',
     title: 'Wyze Cam Floodlight v2',
-    description: 'Motion-activated LED lights and a loud siren on a 1080p HD cam.',
+    description: '2K floodlight camera with a 160° wide-angle view for your garage.',
     savePercent: 22,
     originalPrice: 89.98,
     salePrice: 69.98,
@@ -90,7 +90,7 @@ export const cameraProducts: Product[] = [
   {
     id: 'battery-cam-pro',
     title: 'Wyze Battery Cam Pro',
-    description: '100% battery-powered security with 2K HDR video.',
+    description: 'Two cameras. Two views. Double the porch protection.',
     savePercent: 0,
     originalPrice: 89.98,
     salePrice: 89.98,
@@ -107,7 +107,7 @@ export const planProducts: Product[] = [
   {
     id: 'plan-cam-plus',
     title: 'Cam Plus',
-    description: 'Complete protection with AI-powered person detection and unlimited cloud storage.',
+    description: 'Complete protection with AI-powered person detection and unlimited.',
     savePercent: 17,
     originalPrice: 2.99,
     salePrice: 2.49,
