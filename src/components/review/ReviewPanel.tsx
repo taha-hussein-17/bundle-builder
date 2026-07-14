@@ -16,8 +16,9 @@ export function ReviewPanel() {
   } = useBundle();
 
   return (
-    <aside className="sticky top-4 w-full self-start rounded-[12px] bg-[var(--bg-light-blue)] p-4 sm:top-6 sm:p-5">
-      <ReviewHeader />
+    <aside className="sticky  review-container top-4 w-full self-start rounded-[12px] bg-[#EDF4FF] p-4 sm:top-6 sm:p-5">
+      <div className="">
+        <ReviewHeader />
 
       {cameraItems.length > 0 && (
         <ReviewCategory title="CAMERAS">
@@ -71,6 +72,7 @@ export function ReviewPanel() {
         </ReviewCategory>
       )}
 
+      </div>
       <ReviewFooter />
     </aside>
   );

@@ -46,9 +46,9 @@ export function ProductGrid({ children, products }: ProductGridProps) {
             key={product.id}
             className="
               flex
-              w-full
-              sm:w-[calc(50%-12px)]
-              md:w-[calc(33.333%-16px)]
+              w-[full]
+              sm:w-[calc(33.33%-16px)]
+              md:w-[calc(25%-16px)]
               lg:w-[calc(20%-20px)]
               xl:w-[calc(50%-12px)]
             "

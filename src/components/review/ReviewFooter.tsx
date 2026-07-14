@@ -18,7 +18,7 @@ export function ReviewFooter() {
       <div className="flex items-end justify-between gap-3 sm:gap-4">
         <GuaranteeBadge />
 
-        <div className="flex flex-col items-end gap-1 sm:gap-1.5">
+        <div className="flex w-full sm:w-[400px] flex-col items-end gap-1 sm:gap-1.5">
           <span className="flex rounded-[3px] bg-[var(--primary)] items-center justify-center px-[4px] py-[2px] text-[12px] font-[var(--font-qilory)] text-white ">
             as low as ${((total / 12).toFixed(2))}/mo
           </span>

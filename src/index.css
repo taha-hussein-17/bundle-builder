@@ -166,10 +166,29 @@ button{
 
   .product-card-container{
     flex-direction: column;
-    width: 100%;
+    width: 224.6px;
     align-items: center;
   }
   .products-grid-container{
     width: 100%;
+  }
+  .review-container{
+    display: flex;
+    gap: 80px;
+  }
+}
+
+@media (max-width: 811px) {
+   .review-container{
+    display: block;
+  }
+}
+@media (max-width: 496px) {
+  .accordion-title{
+    font-size: 18px;
+  }
+  .checkout-button{
+    width: 100%;
+    height: 48px;
   }
 }

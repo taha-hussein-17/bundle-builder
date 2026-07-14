@@ -15,7 +15,7 @@ export function CheckoutButton() {
     <>
       <button
         onClick={handleCheckout}
-        className="mt-3 w-full checkout-button rounded-[8px] bg-[var(--primary-light)] text-[16px] font-medium text-white transition-colors hover:bg-[var(--primary-hover)] sm:mt-4 sm:h-[52px] sm:text-[18px]"
+        className="w-[full] checkout-button rounded-[8px] bg-[var(--primary-light)] text-[16px] font-medium text-white transition-colors hover:bg-[var(--primary-hover)]  sm:text-[18px]"
       >
         Checkout
       </button>

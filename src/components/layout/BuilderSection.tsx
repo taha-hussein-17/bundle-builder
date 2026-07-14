@@ -9,7 +9,7 @@ export function BuilderSection() {
   const totalSteps = bundleSteps.length;
 
   return (
-    <section className="space-y-3 sm:space-y-4 products-grid-container">
+    <section className="space-y-3 px-0 products-grid-container">
       {bundleSteps.map((step) => {
         const IconComponent = step.icon;
         const isFirstStep = step.id === 1;
@@ -30,11 +30,11 @@ export function BuilderSection() {
               <div className="flex justify-center pt-2">
                 <button
                   onClick={nextStep}
-                  className={`w-full max-w-[360px] ${
+                  className={`w-full max-w-[266px] ${
                     isFirstStep
                       ? 'rounded-[7px] border-1 text-[18px]'
                       : 'rounded-[8px] border-2 text-[14px]'
-                  } border-[var(--primary)] bg-white px-6 py-3 font-semibold text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white sm:px-8 sm:py-3.5 sm:text-[15px]`}
+                  } border-[var(--primary)] bg-white px-4 py-[8px] font-gilroy text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white sm:px-8 sm:py-3.5 sm:text-[15px]`}
                 >
                   {step.nextLabel}
                 </button>
