@@ -12,7 +12,7 @@ export function QuantityStepper({
   onDecrement,
 }: QuantityStepperProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-end gap-3 justify-end">
      <button
   disabled={quantity === 0}
   onClick={onDecrement}

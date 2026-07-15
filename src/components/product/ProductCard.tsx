@@ -40,7 +40,7 @@ export function ProductCard({
         "relative product-card-container h-full rounded-[10px] bg-white border-2 overflow-hidden transition-all",
         selected
           ? "border-[rgba(78,47,210,1)] shadow-lg "
-          : "border-[#E5E7EB] shadow-sm hover:shadow-md hover:-translate-y-0.5",
+          : "border-[#E5E7EB]  hover:shadow-sm hover:-translate-y-0.5",
       )}
     >
       {children ? (
@@ -67,7 +67,7 @@ export function ProductCard({
           </div>
 
           {/* Content */}
-          <div className="flex-1 flex flex-col  gap-[8px] ">
+          <div className="flex-1 flex flex-col items-space-between justify-center -mt-1  gap-[6px] ">
             {/* Top Content: Title, Description, Learn More */}
             <div>
               <h3 className="text-lg text[16px]  font-bold text-[#111827]">
@@ -75,14 +75,14 @@ export function ProductCard({
               </h3>
               <p
                 className={clsx(
-                  "text-[#6B7280] leading-relaxed product-description"
+                  "text-[#6B7280]  product-description"
                 )}
               >
                 {product.info.description}
                  <a
                 href="#"
                 className={clsx(
-                  "text-[rgba(78,47,210,1)] font-semibold underline inline-flex items-center",
+                  "text-[rgba(78,47,210,1)] px-1 py-1 learn-more-btn rounded-md font-[500] underline inline-flex items-center",
                   // Default (below 1300px) - vertical text size
                   "text-sm",
                   // 1300px and above - horizontal text size
@@ -102,7 +102,7 @@ export function ProductCard({
             />
 
             {/* Bottom: Quantity & Price */}
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between -mt-1">
               <QuantityStepper
                 quantity={product.quantity}
                 onIncrement={(e) => {

@@ -27,14 +27,14 @@ export function BuilderSection() {
           >
             <div className="space-y-4 sm:space-y-6 ">
               <ProductGrid products={step.products} />
-              <div className="flex justify-center pt-2">
+              <div className="flex justify-center mb-2 pt-2">
                 <button
                   onClick={nextStep}
-                  className={`w-full max-w-[266px] ${
+                  className={`max-w-[245px] px-6 nextLabel-btn h-[39px] ${
                     isFirstStep
-                      ? 'rounded-[7px] border-1 text-[18px]'
-                      : 'rounded-[8px] border-2 text-[14px]'
-                  } border-[var(--primary)] bg-white px-4 py-[8px] font-gilroy text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white sm:px-8 sm:py-3.5 sm:text-[15px]`}
+                      ? 'rounded-[7px] border-1 text-[16px]'
+                      : 'rounded-[8px] border-2 text-[16px]'
+                  } border-[var(--primary)] bg-white px-4  font-[900] font-gilroy text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-white  sm:text-[16px] `}
                 >
                   {step.nextLabel}
                 </button>

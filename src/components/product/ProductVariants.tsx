@@ -17,7 +17,7 @@ export function ProductVariants({
   if (!variants || variants.length === 0) return null;
 
   return (
-    <div className="flex product-variants-container gap-2 flex-wrap">
+    <div className="flex product-variants-container gap-1 flex-wrap">
       {variants.map((variant) => {
         const active = selectedVariantId === variant.id;
         return (
@@ -27,7 +27,7 @@ export function ProductVariants({
               e.stopPropagation();
               onVariantSelect && onVariantSelect(variant.id);
             }}
-            className={`flex product-variant items-center px-2.5 rounded-[2px] border-[0.5px] bg-white transition-colors ${
+            className={`flex product-variant items-center px-[1px] py-[3px] rounded-[2px] border-[0.5px] bg-white transition-colors ${
               active
                 ? 'border-[rgba(78,47,210,1)]'
                 : 'border-[#D1D5DB] hover:border-[rgba(78,47,210,1)]'

@@ -37,7 +37,7 @@ export function ProductGrid({ children, products }: ProductGridProps) {
   };
 
   return (
-    <div className="flex flex-wrap items-stretch justify-center gap-[15px]">
+    <div className="flex flex-wrap items-stretch justify-center gap-[15px] mx-2">
       {children ? (
         children
       ) : (

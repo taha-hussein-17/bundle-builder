@@ -31,7 +31,7 @@ export function Accordion({
       className={clsx(
         '  overflow-hidden',
         isOpen
-          ? 'bg-[var(--bg-accordion)] rounded-[12px]'
+          ? 'bg-[#EDF4FF] rounded-[12px]'
           : 'border border-[var(--border-light)] border-x-0 bg-white'
       )}
     >
