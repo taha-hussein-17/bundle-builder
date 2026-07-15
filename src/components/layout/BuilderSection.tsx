@@ -30,7 +30,7 @@ export function BuilderSection() {
               <div className="flex justify-center mb-2 pt-2">
                 <button
                   onClick={nextStep}
-                  className={`max-w-[245px] px-6 nextLabel-btn h-[39px] ${
+                  className={` px-6 nextLabel-btn h-[39px] ${
                     isFirstStep
                       ? 'rounded-[7px] border-1 text-[16px]'
                       : 'rounded-[8px] border-2 text-[16px]'
